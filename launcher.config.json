@@ -1,0 +1,20 @@
+{
+    "instanceName": "Otherworld [Dungeons & Dragons]",
+    "instancePath": "",
+    "packUrl": "https://otherworld-pack.pages.dev",
+    "installerJar": "",
+    "feedPath": "",
+    "addonJsonPath": "",
+    "changelogPath": "",
+    "overlaySourcePath": "",
+    "javaPath": "",
+    "accountStores": [
+        "%APPDATA%\\.minecraft\\launcher_accounts_microsoft_store.json",
+        "%APPDATA%\\.minecraft\\launcher_accounts.json"
+    ],
+    "launcherExes": [
+        "%LOCALAPPDATA%\\Programs\\CurseForge Windows\\CurseForge.exe",
+        "%ProgramFiles(x86)%\\Minecraft Launcher\\MinecraftLauncher.exe",
+        "%LOCALAPPDATA%\\Programs\\Minecraft Launcher\\MinecraftLauncher.exe"
+    ]
+}

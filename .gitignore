@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+release/
+owbuild/
+
+# generated at build time by scripts/build-exe.mjs
+server/embedded.generated.js
+
+# build artefacts (icon.ico is versioned - electron-builder and the window use it)
+build/*
+!build/icon.ico
+
+# logs and OS noise
+*.log
+.DS_Store
+Thumbs.db
