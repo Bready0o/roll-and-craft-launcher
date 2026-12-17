@@ -19,7 +19,7 @@ import { build as esbuild } from "esbuild";
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = path.resolve(APP, "..");
-const BUILD = process.env.OW_BUILD ?? path.join(path.dirname(APP), "owbuild");
+const BUILD = process.env.OW_BUILD ?? path.join(APP, "owbuild");
 const DIST = path.join(APP, "dist");
 
 const PRODUCT = "Roll & Craft";
@@ -29,12 +29,26 @@ const NODE_MAJOR = Number(process.versions.node.split(".")[0]);
 const say = (m) => console.log(`  ${m}`);
 
 function addonAndChangelog() {
-  const addon = JSON.parse(fs.readFileSync(path.join(ROOT, "addon.json"), "utf8"));
+  // addon.json / CHANGELOG.md live beside the pack build; a fresh clone without
+  // them still builds, stamping the version from package.json instead.
+  let addon = null;
+  for (const p of [path.join(APP, "addon.json"), path.join(ROOT, "addon.json")]) {
+    try {
+      addon = JSON.parse(fs.readFileSync(p, "utf8"));
+      break;
+    } catch {
+      /* try the next location */
+    }
+  }
+  if (!addon) addon = {};
   let changelog = "";
-  try {
-    changelog = fs.readFileSync(path.join(ROOT, "CHANGELOG.md"), "utf8");
-  } catch {
-    changelog = "";
+  for (const p of [path.join(APP, "CHANGELOG.md"), path.join(ROOT, "CHANGELOG.md")]) {
+    try {
+      changelog = fs.readFileSync(p, "utf8");
+      break;
+    } catch {
+      /* no changelog - the exe ships without one */
+    }
   }
   return { addon, changelog };
 }
@@ -110,6 +124,7 @@ function tool(name) {
 
 async function main() {
   console.log("\n  building the launcher exe\n");
+  const pkg = JSON.parse(fs.readFileSync(path.join(APP, "package.json"), "utf8"));
 
   // --- 1. UI ------------------------------------------------------------------------------
   say("building UI");
@@ -193,7 +208,7 @@ async function main() {
     say("patching icon + version info");
     const rceditExe = path.join(APP, "node_modules", "rcedit", "bin", "rcedit-x64.exe");
     if (!fs.existsSync(rceditExe)) throw new Error("rcedit-x64.exe is missing - run: npm i -D rcedit");
-    const [major, minor, patch] = (addon.version ?? "0.0.0").split(".").map((n) => Number(n) || 0);
+    const [major, minor, patch] = (addon.version ?? pkg.version ?? "0.0.0").split(".").map((n) => Number(n) || 0);
     const version = `${major}.${minor}.${patch}.0`;
     execFileSync(
       rceditExe,
@@ -206,7 +221,7 @@ async function main() {
         "--set-version-string", "FileDescription", `${PRODUCT} Launcher`,
         "--set-version-string", "CompanyName", PRODUCT,
         "--set-version-string", "OriginalFilename", EXE_NAME,
-        "--set-version-string", "LegalCopyright", `Otherworld Addon v${addon.version}`,
+        "--set-version-string", "LegalCopyright", `Otherworld Addon${addon.version ? ` v${addon.version}` : ""}`,
       ],
       { stdio: "inherit" },
     );

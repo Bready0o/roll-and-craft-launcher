@@ -8,11 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test:sync": "node scripts/selftest.mjs",
-    "test:launch": "node scripts/launch-test.mjs",
-    "build:exe": "node scripts/build-exe.mjs",
-    "app:config": "node scripts/make-app-config.mjs",
-    "dist:win": "node scripts/make-app-config.mjs && vite build && electron-builder --win dir zip"
+    "build:exe": "node scripts/build-exe.mjs"
   },
   "dependencies": {
     "adm-zip": "^0.6.1",
@@ -21,41 +17,9 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
-    "electron": "^45.7.0",
-    "electron-builder": "^26.18.0",
     "postject": "^1.0.0-alpha.6",
     "rcedit": "^5.0.2",
     "vite": "^7.0.0"
   },
-  "main": "electron/main.js",
-  "author": "Roll & Craft",
-  "build": {
-    "appId": "craft.roll.launcher",
-    "productName": "Roll and Craft",
-    "directories": {
-      "output": "release"
-    },
-    "files": [
-      "electron/**",
-      "server/**",
-      "dist/**",
-      "package.json",
-      "build/icon.ico"
-    ],
-    "win": {
-      "target": [
-        {
-          "target": "portable",
-          "arch": [
-            "x64"
-          ]
-        }
-      ],
-      "icon": "build/icon.ico"
-    },
-    "portable": {
-      "artifactName": "Roll and Craft ${version}.exe"
-    },
-    "afterPack": "scripts/after-pack.cjs"
-  }
+  "author": "Roll & Craft"
 }
